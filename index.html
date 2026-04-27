@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التسويق المباشر - تقرير شامل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', 'Arial', sans-serif;
+    direction: rtl;
+    text-align: right;
+    background: #f8f9fa;
+    color: #2c3e50;
+    font-size: 13pt;
+    line-height: 1.9;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    width: 100%;
+    height: 297mm;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 40%, #1a1a2e 70%, #533483 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.15);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(236, 72, 153, 0.1);
+  }
+
+  .cover-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #f72585, #7209b7, #3a0ca3, #4361ee, #4cc9f0);
+  }
+
+  .cover-icon-wrapper {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 3px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-icon-wrapper svg {
+    width: 70px; height: 70px;
+  }
+
+  .cover-badge {
+    background: linear-gradient(135deg, #f72585, #7209b7);
+    color: white;
+    padding: 6px 24px;
+    border-radius: 30px;
+    font-size: 11pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+
+  .cover-title {
+    color: white;
+    font-size: 42pt;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    position: relative; z-index: 2;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .cover-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 14pt;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative; z-index: 2;
+  }
+
+  .cover-divider {
+    width: 120px; height: 3px;
+    background: linear-gradient(90deg, #f72585, #4cc9f0);
+    border-radius: 3px;
+    margin: 0 auto 50px;
+    position: relative; z-index: 2;
+  }
+
+  .cover-topics {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative; z-index: 2;
+    margin-bottom: 60px;
+    max-width: 600px;
+  }
+
+  .cover-topic {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 11pt;
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 30px;
+    color: rgba(255,255,255,0.5);
+    font-size: 10pt;
+    position: relative; z-index: 2;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    width: 100%;
+    min-height: 297mm;
+    background: white;
+    padding: 20mm 18mm;
+    page-break-after: always;
+    position: relative;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #f0f0f0;
+    margin-bottom: 30px;
+  }
+
+  .page-header-title {
+    font-size: 10pt;
+    color: #999;
+    font-weight: 500;
+  }
+
+  .page-header-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f72585, #4361ee);
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    color: white;
+  }
+
+  .section-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 20pt;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .section-num {
+    font-size: 36pt;
+    font-weight: 900;
+    color: rgba(255,255,255,0.12);
+    font-family: 'Georgia', serif;
+  }
+
+  /* ===== INTRO BOX ===== */
+  .intro-box {
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border: 2px solid #667eea44;
+    border-radius: 16px;
+    padding: 25px 28px;
+    margin-bottom: 30px;
+  }
+
+  .intro-box p {
+    font-size: 13pt;
+    line-height: 2;
+    color: #2c3e50;
+  }
+
+  /* ===== DEFINITION BOX ===== */
+  .definition-box {
+    background: linear-gradient(135deg, #0f3460, #533483);
+    border-radius: 16px;
+    padding: 25px 28px;
+    margin-bottom: 25px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .definition-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 15px;
+    font-size: 120pt;
+    color: rgba(255,255,255,0.06);
+    font-family: Georgia;
+    line-height: 1;
+  }
+
+  .definition-box h3 {
+    font-size: 13pt;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .definition-box p {
+    font-size: 13pt;
+    line-height: 2;
+    color: rgba(255,255,255,0.92);
+    position: relative; z-index: 1;
+  }
+
+  /* ===== CARDS GRID ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .cards-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 25px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    border: 2px solid #f0f2f5;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+
+  .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+    margin-right: auto;
+  }
+
+  .card-title {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+
+  .card-text {
+    font-size: 11pt;
+    color: #666;
+    line-height: 1.8;
+  }
+
+  /* Icon bg colors */
+  .bg-blue { background: #dbeafe; }
+  .bg-purple { background: #ede9fe; }
+  .bg-pink { background: #fce7f3; }
+  .bg-green { background: #d1fae5; }
+  .bg-orange { background: #ffedd5; }
+  .bg-teal { background: #ccfbf1; }
+  .bg-red { background: #fee2e2; }
+  .bg-yellow { background: #fef9c3; }
+  .bg-indigo { background: #e0e7ff; }
+
+  /* ===== STAT ROW ===== */
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 25px;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: linear-gradient(135deg, #f72585, #7209b7);
+    border-radius: 14px;
+    padding: 18px;
+    color: white;
+    text-align: center;
+  }
+
+  .stat-box.alt { background: linear-gradient(135deg, #4361ee, #4cc9f0); }
+  .stat-box.alt2 { background: linear-gradient(135deg, #06d6a0, #1b9aaa); }
+
+  .stat-num {
+    font-size: 28pt;
+    font-weight: 900;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 10pt;
+    opacity: 0.85;
+  }
+
+  /* ===== FEATURE LIST ===== */
+  .feature-list {
+    list-style: none;
+    margin-bottom: 25px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #f8f9ff;
+    border-right: 4px solid #4361ee;
+  }
+
+  .feature-list li:nth-child(even) {
+    background: #fff8f9;
+    border-right-color: #f72585;
+  }
+
+  .feature-list li:nth-child(3n) {
+    background: #f0fdf4;
+    border-right-color: #06d6a0;
+  }
+
+  .feature-bullet {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-list li:nth-child(even) .feature-bullet {
+    background: linear-gradient(135deg, #f72585, #b5179e);
+  }
+
+  .feature-text { font-size: 12pt; line-height: 1.7; color: #374151; }
+  .feature-text strong { color: #1a1a2e; }
+
+  /* ===== CHALLENGE CARDS ===== */
+  .challenge-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    background: white;
+    border: 2px solid #f0f2f5;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  }
+
+  .challenge-icon-wrapper {
+    width: 52px; height: 52px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .challenge-content h4 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+  }
+
+  .challenge-content p {
+    font-size: 11pt;
+    color: #6b7280;
+    line-height: 1.7;
+  }
+
+  /* ===== CONCLUSION ===== */
+  .conclusion-box {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    border-radius: 18px;
+    padding: 35px 35px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+
+  .conclusion-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(247, 37, 133, 0.2);
+  }
+
+  .conclusion-box h2 {
+    font-size: 20pt;
+    font-weight: 800;
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+
+  .conclusion-box p {
+    font-size: 12pt;
+    line-height: 2;
+    color: rgba(255,255,255,0.85);
+    position: relative; z-index: 1;
+    margin-bottom: 12px;
+  }
+
+  /* ===== VISUAL ILLUSTRATION: Direct Marketing Diagram ===== */
+  .diagram-wrapper {
+    background: linear-gradient(135deg, #f8f9ff, #fff);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 2px solid #e5e7ff;
+    text-align: center;
+  }
+
+  /* ===== IMAGE PLACEHOLDER ===== */
+  .img-section {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .visual-banner {
+    width: 100%;
+    padding: 50px 30px;
+    text-align: center;
+    font-size: 15pt;
+    font-weight: 700;
+    color: white;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* TABLE */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  table.data-table th {
+    background: linear-gradient(135deg, #0f3460, #533483);
+    color: white;
+    padding: 14px 18px;
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  table.data-table td {
+    padding: 12px 18px;
+    font-size: 11pt;
+    border-bottom: 1px solid #f0f2f5;
+    color: #374151;
+  }
+
+  table.data-table tr:nth-child(even) td { background: #f8f9ff; }
+  table.data-table tr:last-child td { border-bottom: none; }
+
+  /* ===== PROGRESS BARS ===== */
+  .progress-item {
+    margin-bottom: 16px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: #f0f2f5;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4361ee, #7209b7);
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #f0f2f5;
+    background: white;
+  }
+
+  .toc-num {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4361ee, #7209b7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13pt;
+    flex-shrink: 0;
+  }
+
+  .toc-text { font-size: 13pt; color: #374151; font-weight: 500; }
+
+  .page-num-footer {
+    position: absolute;
+    bottom: 15mm;
+    left: 0; right: 0;
+    text-align: center;
+    color: #999;
+    font-size: 10pt;
+  }
+
+  /* print */
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { page-break-after: always; }
+    .cover { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="cover-top-bar"></div>
+
+  <div class="cover-icon-wrapper">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="30" r="18" stroke="white" stroke-width="3" fill="none"/>
+      <path d="M22 30 C22 20, 58 20, 58 30" stroke="#f72585" stroke-width="3" fill="none"/>
+      <path d="M40 48 L40 65" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="28" cy="65" r="5" fill="#4cc9f0"/>
+      <circle cx="40" cy="65" r="5" fill="#f72585"/>
+      <circle cx="52" cy="65" r="5" fill="#7209b7"/>
+      <path d="M28 60 L28 55 Q34 50 40 48 Q46 50 52 55 L52 60" stroke="white" stroke-width="2" fill="none"/>
+      <!-- envelope -->
+      <rect x="10" y="12" width="24" height="16" rx="3" stroke="#4cc9f0" stroke-width="2" fill="rgba(76,201,240,0.2)"/>
+      <path d="M10 15 L22 22 L34 15" stroke="#4cc9f0" stroke-width="2" fill="none"/>
+      <!-- mobile -->
+      <rect x="46" y="8" width="14" height="22" rx="3" stroke="#f72585" stroke-width="2" fill="rgba(247,37,133,0.15)"/>
+      <line x1="50" y1="26" x2="56" y2="26" stroke="#f72585" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="cover-badge">تقرير أكاديمي ومهني</div>
+
+  <div class="cover-title">التسويق المباشر</div>
+  <div class="cover-subtitle">التعريف · الخصائص · الأهداف · الوسائل · التحديات</div>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-topics">
+    <span class="cover-topic">📌 خصوصيات التسويق المباشر</span>
+    <span class="cover-topic">🎯 الأهداف الاستراتيجية</span>
+    <span class="cover-topic">📱 وسائل التواصل والأدوات</span>
+    <span class="cover-topic">⚡ التحديات والمستقبل</span>
+  </div>
+
+  <div class="cover-footer">2025 — تقرير شامل حول التسويق المباشر</div>
+</div>
+
+
+<!-- ===== PAGE 1: TABLE OF CONTENTS + INTRO ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">فهرس المحتويات</span>
+  </div>
+
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div class="section-title">فهرس المحتويات</div>
+    <div class="section-num">TOC</div>
+  </div>
+
+  <div class="toc-item"><div class="toc-num">١</div><div class="toc-text">مقدمة وتعريف التسويق المباشر</div></div>
+  <div class="toc-item"><div class="toc-num">٢</div><div class="toc-text">خصوصيات التسويق المباشر ومميزاته</div></div>
+  <div class="toc-item"><div class="toc-num">٣</div><div class="toc-text">أهداف التسويق المباشر</div></div>
+  <div class="toc-item"><div class="toc-num">٤</div><div class="toc-text">وسائل وأدوات التسويق المباشر</div></div>
+  <div class="toc-item"><div class="toc-num">٥</div><div class="toc-text">التحديات التي يواجهها التسويق المباشر</div></div>
+  <div class="toc-item"><div class="toc-num">٦</div><div class="toc-text">مستقبل التسويق المباشر والخلاصة</div></div>
+
+  <br>
+
+  <!-- Introduction -->
+  <div class="section-header" style="background: linear-gradient(135deg, #1b4332, #2d6a4f);">
+    <div class="section-icon">🌐</div>
+    <div class="section-title">مقدمة — نظرة عامة</div>
+    <div class="section-num">١</div>
+  </div>
+
+  <div class="intro-box">
+    <p>
+      في عالم يشهد تطوراً متسارعاً في أساليب التواصل والتجارة، أصبح <strong>التسويق المباشر</strong> ركيزةً أساسية في الاستراتيجيات التجارية الحديثة. فبدلاً من الاكتفاء بالإعلانات التقليدية التي تخاطب جمهوراً عاماً غير محدد، يعتمد التسويق المباشر على التواصل الفردي والشخصي مع كل عميل على حدة، مما يرفع فعالية الرسالة التسويقية ويزيد من احتمالية التحويل والشراء.
+    </p>
+  </div>
+
+  <div class="definition-box">
+    <h3>🔷 التعريف الأكاديمي</h3>
+    <p>
+      التسويق المباشر هو نظام تفاعلي للتسويق يستخدم وسيلة إعلانية واحدة أو أكثر لإحداث استجابة قابلة للقياس و/أو إتمام صفقة تجارية في أي مكان. يُعرَّف أيضاً بأنه مجموعة من التقنيات التسويقية التي تهدف إلى إرساء علاقة مباشرة ومستمرة بين المؤسسة والعميل المحتمل، بهدف الحصول على استجابة فورية وقابلة للقياس.
+    </p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num">4.5×</span>
+      <span class="stat-label">معدل العائد على الاستثمار مقارنة بالإعلانات التقليدية</span>
+    </div>
+    <div class="stat-box alt">
+      <span class="stat-num">72%</span>
+      <span class="stat-label">من المستهلكين يفضلون التواصل الشخصي من العلامات التجارية</span>
+    </div>
+    <div class="stat-box alt2">
+      <span class="stat-num">$54B</span>
+      <span class="stat-label">حجم سوق التسويق المباشر العالمي سنوياً</span>
+    </div>
+  </div>
+
+  <div class="page-num-footer">— 1 —</div>
+</div>
+
+
+<!-- ===== PAGE 2: CHARACTERISTICS ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">الخصوصيات</span>
+  </div>
+
+  <div class="section-header" style="background: linear-gradient(135deg, #1e3a8a, #3730a3);">
+    <div class="section-icon">⭐</div>
+    <div class="section-title">خصوصيات التسويق المباشر</div>
+    <div class="section-num">٢</div>
+  </div>
+
+  <!-- Visual diagram -->
+  <div class="diagram-wrapper">
+    <svg viewBox="0 0 750 220" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-height:200px;">
+      <!-- Center: Company -->
+      <circle cx="375" cy="110" r="55" fill="url(#grad1)"/>
+      <defs>
+        <radialGradient id="grad1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#4361ee"/>
+          <stop offset="100%" style="stop-color:#0f3460"/>
+        </radialGradient>
+      </defs>
+      <text x="375" y="103" text-anchor="middle" fill="white" font-size="13" font-weight="bold" font-family="Cairo">الشركة</text>
+      <text x="375" y="122" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="10" font-family="Cairo">المُرسِل</text>
+
+      <!-- Arrows out -->
+      <line x1="320" y1="110" x2="210" y2="80" stroke="#f72585" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+      <line x1="320" y1="130" x2="210" y2="150" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+      <line x1="430" y1="110" x2="540" y2="80" stroke="#06d6a0" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr3)"/>
+      <line x1="430" y1="130" x2="540" y2="150" stroke="#f7b731" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr4)"/>
+      <line x1="375" y1="55" x2="375" y2="20" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arr5)"/>
+
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f72585"/></marker>
+        <marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4cc9f0"/></marker>
+        <marker id="arr3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#06d6a0"/></marker>
+        <marker id="arr4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f7b731"/></marker>
+        <marker id="arr5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a855f7"/></marker>
+      </defs>
+
+      <!-- Left clients -->
+      <circle cx="160" cy="70" r="32" fill="#fce7f3" stroke="#f72585" stroke-width="2"/>
+      <text x="160" y="65" text-anchor="middle" fill="#f72585" font-size="10" font-family="Cairo">عميل</text>
+      <text x="160" y="80" text-anchor="middle" fill="#f72585" font-size="10" font-family="Cairo">مباشر</text>
+
+      <circle cx="160" cy="155" r="32" fill="#dbeafe" stroke="#4cc9f0" stroke-width="2"/>
+      <text x="160" y="150" text-anchor="middle" fill="#1e40af" font-size="10" font-family="Cairo">عميل</text>
+      <text x="160" y="165" text-anchor="middle" fill="#1e40af" font-size="10" font-family="Cairo">بريدي</text>
+
+      <!-- Right clients -->
+      <circle cx="590" cy="70" r="32" fill="#d1fae5" stroke="#06d6a0" stroke-width="2"/>
+      <text x="590" y="65" text-anchor="middle" fill="#065f46" font-size="10" font-family="Cairo">عميل</text>
+      <text x="590" y="80" text-anchor="middle" fill="#065f46" font-size="10" font-family="Cairo">رقمي</text>
+
+      <circle cx="590" cy="155" r="32" fill="#fef9c3" stroke="#f7b731" stroke-width="2"/>
+      <text x="590" y="150" text-anchor="middle" fill="#92400e" font-size="10" font-family="Cairo">عميل</text>
+      <text x="590" y="165" text-anchor="middle" fill="#92400e" font-size="10" font-family="Cairo">هاتفي</text>
+
+      <!-- Top client -->
+      <circle cx="375" cy="12" r="22" fill="#ede9fe" stroke="#a855f7" stroke-width="2"/>
+      <text x="375" y="17" text-anchor="middle" fill="#6d28d9" font-size="9" font-family="Cairo">عميل VIP</text>
+
+      <!-- Feedback arrows (dashed back) -->
+      <line x1="195" y1="82" x2="318" y2="108" stroke="#f72585" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.5"/>
+      <line x1="195" y1="148" x2="318" y2="128" stroke="#4cc9f0" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.5"/>
+    </svg>
+    <p style="color:#666; font-size:10pt; margin-top:5px;">🔄 نموذج التواصل المباشر بين الشركة والعملاء المستهدفين</p>
+  </div>
+
+  <ul class="feature-list">
+    <li>
+      <div class="feature-bullet">١</div>
+      <div class="feature-text"><strong>التخصيص والشخصانية:</strong> يتميز التسويق المباشر بقدرته على تخصيص الرسالة لكل عميل بشكل فردي، مع مراعاة اهتماماته وسلوكه الشرائي وتاريخه مع العلامة التجارية.</div>
+    </li>
+    <li>
+      <div class="feature-bullet">٢</div>
+      <div class="feature-text"><strong>قابلية القياس والتتبع:</strong> على عكس الإعلان التقليدي، يمكن قياس نتائج كل حملة تسويقية مباشرة بدقة عالية، من نسبة الفتح إلى معدل التحويل ومعدل العائد على الاستثمار (ROI).</div>
+    </li>
+    <li>
+      <div class="feature-bullet">٣</div>
+      <div class="feature-text"><strong>التفاعل المزدوج:</strong> يتيح التسويق المباشر تواصلاً ثنائي الاتجاه بين الشركة والعميل، حيث يمكن للعميل الاستجابة مباشرة للرسالة التسويقية سواء بالشراء أو الاستفسار أو الرفض.</div>
+    </li>
+    <li>
+      <div class="feature-bullet">٤</div>
+      <div class="feature-text"><strong>الاستهداف الدقيق:</strong> يعتمد على قواعد بيانات مفصّلة تسمح بالوصول إلى الشريحة السكانية المستهدفة بدقة متناهية بناءً على معايير ديموغرافية وسيكوغرافية وسلوكية.</div>
+    </li>
+    <li>
+      <div class="feature-bullet">٥</div>
+      <div class="feature-text"><strong>السرعة في التنفيذ:</strong> يمكن إطلاق حملة تسويق مباشر والحصول على نتائج أولية في وقت قياسي مقارنة بالحملات الإعلانية التقليدية التي تستغرق أشهراً في التخطيط والتنفيذ.</div>
+    </li>
+    <li>
+      <div class="feature-bullet">٦</div>
+      <div class="feature-text"><strong>بناء العلاقات طويلة الأمد:</strong> يسعى إلى إنشاء علاقة مستدامة ومبنية على الثقة مع العميل، وليس مجرد إتمام صفقة آنية واحدة.</div>
+    </li>
+  </ul>
+
+  <div class="page-num-footer">— 2 —</div>
+</div>
+
+
+<!-- ===== PAGE 3: OBJECTIVES ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">الأهداف</span>
+  </div>
+
+  <div class="section-header" style="background: linear-gradient(135deg, #7c2d12, #b45309);">
+    <div class="section-icon">🎯</div>
+    <div class="section-title">أهداف التسويق المباشر</div>
+    <div class="section-num">٣</div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon bg-blue">🛒</div>
+      <div class="card-title">تحفيز الشراء الفوري</div>
+      <div class="card-text">إثارة استجابة شرائية فورية لدى العملاء المستهدفين من خلال عروض مخصصة وحوافز ذات وقت محدود، مما يُقصّر دورة المبيعات ويزيد الإيرادات.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-purple">👥</div>
+      <div class="card-title">استقطاب عملاء جدد</div>
+      <div class="card-text">الوصول إلى آفاق جديدة من العملاء المحتملين غير الموجودين في قاعدة البيانات الحالية، وتحويلهم إلى عملاء فعليين عبر رسائل مقنعة وموجهة.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-green">🔄</div>
+      <div class="card-title">الاحتفاظ بالعملاء</div>
+      <div class="card-text">تعزيز الولاء لدى العملاء الحاليين من خلال برامج مخصصة، والحد من ظاهرة الاستنزاف وفقدان العملاء للمنافسين.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-orange">📈</div>
+      <div class="card-title">زيادة حجم المبيعات</div>
+      <div class="card-text">رفع متوسط قيمة الطلب عبر أساليب البيع المتقاطع (Cross-selling) والبيع التصاعدي (Up-selling) للعملاء الحاليين.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-teal">🏆</div>
+      <div class="card-title">تقوية صورة العلامة التجارية</div>
+      <div class="card-text">ترسيخ هوية العلامة التجارية في ذاكرة العميل من خلال تواصل منتظم وذو قيمة، مما يرفع مستوى الوعي والتفضيل.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon bg-pink">📊</div>
+      <div class="card-title">جمع المعلومات التسويقية</div>
+      <div class="card-text">الحصول على بيانات قيّمة حول سلوك العملاء وتفضيلاتهم واستجاباتهم، لاستخدامها في تحسين المنتجات والخدمات المستقبلية.</div>
+    </div>
+  </div>
+
+  <!-- Progress bars for effectiveness -->
+  <div style="background:#f8f9ff; border-radius:14px; padding:22px; border: 2px solid #e5e7ff; margin-top:5px;">
+    <h3 style="font-size:14pt; font-weight:700; color:#1a1a2e; margin-bottom:18px;">📊 فعالية التسويق المباشر حسب الهدف</h3>
+
+    <div class="progress-item">
+      <div class="progress-label"><span>تحفيز الشراء الفوري</span><span style="color:#4361ee; font-weight:700;">88%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:88%; background: linear-gradient(90deg,#f72585,#7209b7);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>الاحتفاظ بالعملاء</span><span style="color:#4361ee; font-weight:700;">82%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:82%; background: linear-gradient(90deg,#4361ee,#4cc9f0);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>استقطاب عملاء جدد</span><span style="color:#4361ee; font-weight:700;">74%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:74%; background: linear-gradient(90deg,#06d6a0,#1b9aaa);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>زيادة حجم المبيعات</span><span style="color:#4361ee; font-weight:700;">79%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:79%; background: linear-gradient(90deg,#f7b731,#f72585);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>تقوية صورة العلامة التجارية</span><span style="color:#4361ee; font-weight:700;">65%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:65%; background: linear-gradient(90deg,#a855f7,#7209b7);"></div></div>
+    </div>
+  </div>
+
+  <div class="page-num-footer">— 3 —</div>
+</div>
+
+
+<!-- ===== PAGE 4: TOOLS ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">الوسائل والأدوات</span>
+  </div>
+
+  <div class="section-header" style="background: linear-gradient(135deg, #064e3b, #065f46);">
+    <div class="section-icon">🛠️</div>
+    <div class="section-title">وسائل وأدوات التسويق المباشر</div>
+    <div class="section-num">٤</div>
+  </div>
+
+  <!-- Tools visual -->
+  <div class="diagram-wrapper" style="margin-bottom:20px;">
+    <svg viewBox="0 0 750 160" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-height:155px;">
+      <!-- Traditional tools -->
+      <rect x="10" y="10" width="220" height="140" rx="14" fill="#fff" stroke="#e5e7ff" stroke-width="2"/>
+      <rect x="10" y="10" width="220" height="35" rx="14" fill="url(#grad_trad)"/>
+      <defs>
+        <linearGradient id="grad_trad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0f3460"/>
+          <stop offset="100%" stop-color="#533483"/>
+        </linearGradient>
+        <linearGradient id="grad_digit" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#065f46"/>
+          <stop offset="100%" stop-color="#1b9aaa"/>
+        </linearGradient>
+        <linearGradient id="grad_modern" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c2d12"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+      </defs>
+      <text x="120" y="32" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="Cairo">الوسائل التقليدية</text>
+      <text x="120" y="70" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📬 البريد المباشر</text>
+      <text x="120" y="92" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📞 التسويق الهاتفي</text>
+      <text x="120" y="114" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📠 الفاكس التسويقي</text>
+      <text x="120" y="136" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">🗞️ الكتالوجات</text>
+
+      <!-- Digital tools -->
+      <rect x="265" y="10" width="220" height="140" rx="14" fill="#fff" stroke="#e5e7ff" stroke-width="2"/>
+      <rect x="265" y="10" width="220" height="35" rx="14" fill="url(#grad_digit)"/>
+      <text x="375" y="32" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="Cairo">الوسائل الرقمية</text>
+      <text x="375" y="70" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📧 البريد الإلكتروني</text>
+      <text x="375" y="92" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">💬 الرسائل القصيرة SMS</text>
+      <text x="375" y="114" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">🌐 الإعلانات المستهدفة</text>
+      <text x="375" y="136" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📲 تطبيقات الموبايل</text>
+
+      <!-- Modern tools -->
+      <rect x="520" y="10" width="220" height="140" rx="14" fill="#fff" stroke="#e5e7ff" stroke-width="2"/>
+      <rect x="520" y="10" width="220" height="35" rx="14" fill="url(#grad_modern)"/>
+      <text x="630" y="32" text-anchor="middle" fill="white" font-size="12" font-weight="bold" font-family="Cairo">الوسائل الحديثة</text>
+      <text x="630" y="70" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">🤖 الذكاء الاصطناعي</text>
+      <text x="630" y="92" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">📱 وسائل التواصل</text>
+      <text x="630" y="114" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">🎯 Retargeting</text>
+      <text x="630" y="136" text-anchor="middle" fill="#374151" font-size="11" font-family="Cairo">💡 Chatbots</text>
+    </svg>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>الوسيلة</th>
+        <th>الوصف والاستخدام</th>
+        <th>الفعالية</th>
+        <th>التكلفة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>📧 البريد الإلكتروني</td>
+        <td>إرسال رسائل مخصصة وعروض حصرية للعملاء المسجلين</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>منخفضة جداً</td>
+      </tr>
+      <tr>
+        <td>📬 البريد المباشر</td>
+        <td>إرسال كتيبات وعروض ورقية مخصصة للعنوان الشخصي</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>متوسطة إلى مرتفعة</td>
+      </tr>
+      <tr>
+        <td>📞 التسويق الهاتفي</td>
+        <td>الاتصال المباشر بالعملاء لتقديم العروض والخدمات</td>
+        <td>⭐⭐⭐</td>
+        <td>متوسطة</td>
+      </tr>
+      <tr>
+        <td>💬 الرسائل القصيرة SMS</td>
+        <td>إشعارات فورية وعروض ذات صلاحية محدودة</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>منخفضة</td>
+      </tr>
+      <tr>
+        <td>📱 تطبيقات الموبايل</td>
+        <td>إشعارات Push مخصصة حسب سلوك المستخدم</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>متوسطة</td>
+      </tr>
+      <tr>
+        <td>🤖 الذكاء الاصطناعي</td>
+        <td>تخصيص آلي للرسائل وتحديد أفضل وقت للإرسال</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>مرتفعة في البداية</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-num-footer">— 4 —</div>
+</div>
+
+
+<!-- ===== PAGE 5: CHALLENGES ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">التحديات</span>
+  </div>
+
+  <div class="section-header" style="background: linear-gradient(135deg, #7f1d1d, #991b1b);">
+    <div class="section-icon">⚡</div>
+    <div class="section-title">تحديات التسويق المباشر</div>
+    <div class="section-num">٥</div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-red">🔒</div>
+    <div class="challenge-content">
+      <h4>حماية الخصوصية والامتثال للقوانين</h4>
+      <p>يواجه التسويق المباشر تحدياً قانونياً متزايداً مع صدور تشريعات صارمة كاللائحة الأوروبية لحماية البيانات (GDPR) والقوانين المحلية المماثلة. يجب على المؤسسات الحصول على موافقة صريحة من العملاء قبل إرسال أي رسائل تسويقية، وضمان حماية بياناتهم الشخصية.</p>
+    </div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-orange">📉</div>
+    <div class="challenge-content">
+      <h4>ظاهرة التشبع وانخفاض معدلات التفاعل</h4>
+      <p>مع تزايد حجم الرسائل التسويقية التي يتلقاها المستهلك يومياً، تتراجع معدلات فتح البريد الإلكتروني والاستجابة للإعلانات. أصبح المستهلك أكثر انتقائية وأقل تفاعلاً مع الرسائل التسويقية، مما يستلزم إبداعاً أكبر في المحتوى والتوقيت.</p>
+    </div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-blue">🗄️</div>
+    <div class="challenge-content">
+      <h4>إدارة وجودة قواعد البيانات</h4>
+      <p>تعتمد فعالية التسويق المباشر بشكل جوهري على جودة قاعدة البيانات ودقة المعلومات المتاحة. البيانات القديمة أو الخاطئة تؤدي إلى هدر الميزانية وإزعاج العملاء. تُشير الدراسات إلى أن قواعد البيانات تفقد نحو 25% من صحتها سنوياً بسبب تغيير العملاء لمعلومات الاتصال.</p>
+    </div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-purple">🛡️</div>
+    <div class="challenge-content">
+      <h4>مشكلة الرسائل غير المرغوب فيها (Spam)</h4>
+      <p>تصنيف الرسائل التسويقية ضمن البريد المزعج يُعدّ تحدياً تقنياً وسمعياً كبيراً. يؤثر ذلك سلباً على معدلات التوصيل وسمعة النطاق (Domain Reputation)، مما يستوجب اتباع ممارسات إرسال محترفة والحفاظ على قوائم بريدية نظيفة.</p>
+    </div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-teal">🌐</div>
+    <div class="challenge-content">
+      <h4>التكيف مع التحولات التكنولوجية المتسارعة</h4>
+      <p>يتطور المشهد الرقمي بسرعة مذهلة؛ من تغيرات خوارزميات محركات البحث إلى ظهور منصات تواصل اجتماعي جديدة ومتطلبات إخفاء الهوية في المتصفحات. يجب على المسوقين التحديث المستمر لاستراتيجياتهم وأدواتهم.</p>
+    </div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon-wrapper bg-yellow">⚖️</div>
+    <div class="challenge-content">
+      <h4>تحقيق التوازن بين التخصيص والانتهاك</h4>
+      <p>التخصيص المفرط يمكن أن يُشعر العميل بأنه مراقَب، مما يولّد شعوراً بعدم الارتياح وانعدام الثقة في العلامة التجارية. تحقيق التوازن الصحيح بين التخصيص المفيد وحدود الخصوصية يُمثّل تحدياً حقيقياً للمسوقين.</p>
+    </div>
+  </div>
+
+  <div class="page-num-footer">— 5 —</div>
+</div>
+
+
+<!-- ===== PAGE 6: CONCLUSION ===== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-line">
+      <div class="header-dot"></div>
+      <span class="page-header-title">التسويق المباشر — تقرير شامل</span>
+    </div>
+    <span class="page-header-title">الخلاصة والمستقبل</span>
+  </div>
+
+  <div class="section-header" style="background: linear-gradient(135deg, #1a1a2e, #533483);">
+    <div class="section-icon">🔭</div>
+    <div class="section-title">مستقبل التسويق المباشر</div>
+    <div class="section-num">٦</div>
+  </div>
+
+  <!-- Future trends -->
+  <div class="cards-grid-3">
+    <div class="card" style="border-color:#dbeafe; background: linear-gradient(135deg, #eff6ff, #fff);">
+      <div class="card-icon bg-blue" style="font-size:24px;">🤖</div>
+      <div class="card-title" style="font-size:12pt;">الذكاء الاصطناعي</div>
+      <div class="card-text">أتمتة التخصيص وتحليل السلوك وتحسين وقت الإرسال بشكل ذاتي.</div>
+    </div>
+    <div class="card" style="border-color:#ede9fe; background: linear-gradient(135deg, #f5f3ff, #fff);">
+      <div class="card-icon bg-purple" style="font-size:24px;">📊</div>
+      <div class="card-title" style="font-size:12pt;">البيانات الضخمة</div>
+      <div class="card-text">استخراج أنماط سلوكية دقيقة من ملايين نقاط البيانات لاتخاذ قرارات أفضل.</div>
+    </div>
+    <div class="card" style="border-color:#d1fae5; background: linear-gradient(135deg, #ecfdf5, #fff);">
+      <div class="card-icon bg-green" style="font-size:24px;">🎯</div>
+      <div class="card-title" style="font-size:12pt;">Hyper-Personalization</div>
+      <div class="card-text">تجاوز التخصيص التقليدي نحو تجارب فريدة تماماً لكل عميل في الوقت الفعلي.</div>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <table class="data-table" style="margin-bottom:25px;">
+    <thead>
+      <tr>
+        <th colspan="2">ملخص مقارن: التسويق المباشر مقابل التسويق التقليدي</th>
+      </tr>
+      <tr>
+        <th>التسويق المباشر</th>
+        <th>التسويق التقليدي</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>✅ استهداف دقيق ومخصص</td>
+        <td>❌ جمهور عام وغير محدد</td>
+      </tr>
+      <tr>
+        <td>✅ نتائج قابلة للقياس الفوري</td>
+        <td>❌ صعوبة قياس الأثر الحقيقي</td>
+      </tr>
+      <tr>
+        <td>✅ تكلفة أقل لكل تحويل</td>
+        <td>❌ تكاليف إنتاج وبث مرتفعة</td>
+      </tr>
+      <tr>
+        <td>✅ تواصل ثنائي الاتجاه</td>
+        <td>❌ تواصل أحادي الاتجاه</td>
+      </tr>
+      <tr>
+        <td>✅ مرونة عالية في التعديل</td>
+        <td>❌ صعوبة التعديل بعد الإطلاق</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="conclusion-box">
+    <h2>🎯 خلاصة القول</h2>
+    <p>
+      يُجسّد التسويق المباشر ثورةً حقيقية في طريقة تواصل المؤسسات مع عملائها، إذ يضع العميلَ في قلب الاستراتيجية التسويقية، ويحوّل العلاقة التجارية من مجرد معاملة ظرفية إلى شراكة مستدامة مبنية على فهم الاحتياجات والتوقعات.
+    </p>
+    <p>
+      رغم التحديات المتمثلة في حماية الخصوصية وتصاعد التشريعات وتراجع معدلات التفاعل، يبقى التسويق المباشر أداةً بالغة الفعالية في اليد الماهرة للمسوّق الذي يُحسن توظيف البيانات وتقنيات الذكاء الاصطناعي.
+    </p>
+    <p>
+      المستقبل ينتمي للشركات القادرة على تقديم تجارب مخصصة واحترام خصوصية العميل في آنٍ واحد — وهذا هو التحدي الأبرز والفرصة الذهبية لمسوّقي الجيل القادم.
+    </p>
+
+    <div style="display:flex; gap:15px; margin-top:20px; flex-wrap:wrap;">
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px 20px; color:white; font-size:11pt;">
+        📌 الاستهداف الدقيق
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px 20px; color:white; font-size:11pt;">
+        📊 قياس الأداء
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px 20px; color:white; font-size:11pt;">
+        🤝 بناء العلاقات
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px 20px; color:white; font-size:11pt;">
+        🚀 الاستجابة الفورية
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 25px; text-align:center; color:#aaa; font-size:10pt; border-top: 2px solid #f0f0f0; padding-top:15px;">
+    تقرير أُعدّ بعناية حول أسس التسويق المباشر وتطبيقاته المعاصرة — 2025
+  </div>
+
+  <div class="page-num-footer">— 6 —</div>
+</div>
+
+</body>
+</html>
